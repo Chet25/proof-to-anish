@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { useLeadMagnet } from '../providers';
 
 const services = [
    {
@@ -32,6 +33,7 @@ const services = [
 
 export default function ServiceTabs() {
    const [activeTab, setActiveTab] = useState(0);
+   const { openPopup } = useLeadMagnet();
 
    return (
       <section className="py-16 bg-[#bf0000] text-white overflow-hidden relative">
@@ -41,7 +43,7 @@ export default function ServiceTabs() {
          </div>
          <div className="absolute inset-0 bg-linear-to-br from-[#8B0000] via-[#bf0000] to-[#ff1a1a] opacity-90"></div>
          <div className="absolute top-0 left-0 w-full h-1/2 bg-linear-to-b from-black/30 to-transparent"></div>
-         <div className="absolute bottom-0 right-0 w-2/3 h-2/3 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/10 to-transparent opacity-40 blur-3xl pointer-events-none"></div>
+         <div className="absolute bottom-0 right-0 w-2/3 h-2/3 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-white/10 to-transparent opacity-40 blur-3xl pointer-events-none"></div>
 
          <div className="container mx-auto px-4 relative z-10">
             <div className="flex flex-col lg:flex-row gap-8 items-start">
@@ -65,13 +67,13 @@ export default function ServiceTabs() {
                   <div className="flex flex-col space-y-2">
                      {services.map((service, index) => (
                         <button
-                           key={service.id}
-                           onClick={() => setActiveTab(index)}
-                           className={`w-full text-left py-4 px-6 rounded-xl transition-all duration-300 flex items-center justify-between group border relative overflow-hidden ${
+                          key={service.id}
+                          onClick={() => setActiveTab(index)}
+                          className={`w-full text-left py-4 px-6 rounded-xl transition-all duration-300 flex items-center justify-between group border relative overflow-hidden cursor-pointer ${
                               activeTab === index
                                  ? 'bg-white text-[#bf0000] border-white shadow-lg translate-x-2'
                                  : 'bg-transparent border-white/10 text-white/70 hover:bg-white/5 hover:border-white/30 hover:text-white hover:translate-x-1'
-                           }`}
+                          }`}
                         >
                            <span className="font-semibold text-base tracking-wide z-10 relative">{service.title}</span>
                            {activeTab === index && (
@@ -112,8 +114,11 @@ export default function ServiceTabs() {
                                     {service.description}
                                  </p>
                                  
-                                 <button className="inline-flex items-center gap-2 text-sm font-bold text-white group/btn hover:text-red-400 transition-colors">
-                                    <span className="border-b-2 border-white/20 pb-0.5 group-hover/btn:border-red-400 transition-all">View Details</span>
+                                 <button 
+                                    onClick={openPopup}
+                                    className="inline-flex items-center gap-2 text-sm font-bold text-white group/btn hover:text-red-400 transition-colors cursor-pointer"
+                                 >
+                                    <span className="border-b-2 border-white/20 pb-0.5 group-hover/btn:border-red-400 transition-all">Enquire Now</span>
                                     <svg className="w-4 h-4 transform transition-transform group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                                  </button>
                               </div>

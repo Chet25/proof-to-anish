@@ -3,10 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useLeadMagnet } from '../providers';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { openPopup } = useLeadMagnet();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -90,27 +92,47 @@ export default function Header() {
 
           {/* Desktop Navigation Links */}
           <nav className={`hidden lg:flex flex-wrap justify-center gap-6 text-sm font-bold uppercase transition-colors duration-300 ${isScrolled ? 'text-gray-800' : 'text-white'}`}>
-            <Link href="/" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>Home</Link>
-            <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>About Us</Link>
+            <Link href="/" className={`relative hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'} after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:border-b-2 after:border-dotted after:border-current after:transition-all after:duration-300 hover:after:w-full`}>Home</Link>
+            <Link href="#" className={`relative hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'} after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:border-b-2 after:border-dotted after:border-current after:transition-all after:duration-300 hover:after:w-full`}>About Us</Link>
+            
             <div className={`relative group flex items-center cursor-pointer hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>
-              <span>Products</span>
+              <span className={`relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:border-b-2 after:border-dotted after:border-current after:transition-all after:duration-300 group-hover:after:w-full`}>Products</span>
               <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+              
+              {/* Dropdown Menu */}
+              <div className="absolute top-full left-0 pt-4 w-56 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 ease-in-out z-50">
+                <div className="bg-white shadow-xl rounded-md py-2 border-t-4 border-[#bf0000] flex flex-col items-start text-left">
+                  <Link href="#" className="w-full px-4 py-3 text-gray-800 hover:bg-gray-50 hover:text-[#bf0000] text-sm transition-colors border-b border-gray-100 last:border-0">
+                    Server Racks
+                  </Link>
+                  <Link href="#" className="w-full px-4 py-3 text-gray-800 hover:bg-gray-50 hover:text-[#bf0000] text-sm transition-colors border-b border-gray-100 last:border-0">
+                    Telecom Cabinets
+                  </Link>
+                  <Link href="#" className="w-full px-4 py-3 text-gray-800 hover:bg-gray-50 hover:text-[#bf0000] text-sm transition-colors">
+                    Accessories
+                  </Link>
+                </div>
+              </div>
             </div>
-            <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>Testimonials</Link>
-            <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>FAQ</Link>
-            <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>Blog</Link>
+            
+            <Link href="#" className={`relative hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'} after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:border-b-2 after:border-dotted after:border-current after:transition-all after:duration-300 hover:after:w-full`}>Testimonials</Link>
+            <Link href="#" className={`relative hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'} after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:border-b-2 after:border-dotted after:border-current after:transition-all after:duration-300 hover:after:w-full`}>FAQ</Link>
+            <Link href="#" className={`relative hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'} after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:border-b-2 after:border-dotted after:border-current after:transition-all after:duration-300 hover:after:w-full`}>Blog</Link>
           </nav>
 
           {/* Desktop Contact Button */}
           <div className="hidden lg:block">
-            <button className={`font-bold py-2 px-6 rounded text-sm uppercase transition-colors duration-300 ${isScrolled ? 'bg-[#b01e1e] hover:bg-[#900000] text-white' : 'bg-white text-[#b01e1e] hover:bg-gray-100'}`}>
+            <button 
+              onClick={openPopup}
+              className={`font-bold py-2 px-6 rounded text-sm uppercase transition-colors duration-300 cursor-pointer ${isScrolled ? 'bg-[#b01e1e] hover:bg-[#900000] text-white' : 'bg-white text-[#b01e1e] hover:bg-gray-100'}`}
+            >
               Contact Us
             </button>
           </div>
 
           {/* Mobile Menu Button (Hamburger) */}
           <button 
-            className={`lg:hidden p-2 focus:outline-none ${isScrolled ? 'text-gray-800' : 'text-white'}`}
+            className={`lg:hidden p-2 focus:outline-none cursor-pointer ${isScrolled ? 'text-gray-800' : 'text-white'}`}
             onClick={toggleMobileMenu}
             aria-label="Toggle mobile menu"
           >
@@ -141,7 +163,7 @@ export default function Header() {
             </Link>
             <button 
               onClick={() => setIsMobileMenuOpen(false)}
-              className="p-2 text-gray-800 focus:outline-none"
+              className="p-2 text-gray-800 focus:outline-none cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -157,7 +179,13 @@ export default function Header() {
             <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#bf0000]">FAQ</Link>
             <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#bf0000]">Blog</Link>
             
-            <button className="mt-4 font-bold py-3 px-8 rounded text-sm uppercase bg-[#b01e1e] hover:bg-[#900000] text-white">
+            <button 
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                openPopup();
+              }}
+              className="mt-4 font-bold py-3 px-8 rounded text-sm uppercase bg-[#b01e1e] hover:bg-[#900000] text-white cursor-pointer"
+            >
               Contact Us
             </button>
         </nav>

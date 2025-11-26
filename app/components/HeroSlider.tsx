@@ -103,7 +103,7 @@ export default function HeroSlider() {
       {/* Left Arrow */}
       <button
         onClick={manualPrev}
-        className="absolute top-1/2 left-4 -translate-y-1/2 text-white hover:text-[#bf0000] transition-all z-20 bg-black/50 hover:bg-white p-3 rounded-full opacity-100"
+        className="absolute top-1/2 left-4 -translate-y-1/2 text-white hover:text-[#bf0000] transition-all z-20 bg-black/50 hover:bg-white p-3 rounded-full opacity-100 cursor-pointer"
         aria-label="Previous slide"
       >
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6 md:w-8 md:h-8">
@@ -114,7 +114,7 @@ export default function HeroSlider() {
       {/* Right Arrow */}
       <button
         onClick={manualNext}
-        className="absolute top-1/2 right-4 -translate-y-1/2 text-white hover:text-[#bf0000] transition-all z-20 bg-black/50 hover:bg-white p-3 rounded-full opacity-100"
+        className="absolute top-1/2 right-4 -translate-y-1/2 text-white hover:text-[#bf0000] transition-all z-20 bg-black/50 hover:bg-white p-3 rounded-full opacity-100 cursor-pointer"
         aria-label="Next slide"
       >
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6 md:w-8 md:h-8">

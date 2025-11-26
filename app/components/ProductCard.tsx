@@ -20,7 +20,7 @@ export default function ProductCard({ title, image, onContactClick }: ProductCar
               draggable={false}
           />
           {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent transition-all"></div>
+          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent transition-all"></div>
        </div>
        
        {/* Hover Buttons Overlay */}
@@ -31,13 +31,13 @@ export default function ProductCard({ title, image, onContactClick }: ProductCar
                   e.stopPropagation();
                   onContactClick();
                 }}
-                className="w-full bg-[#bf0000] text-white font-bold py-3 px-6 rounded-full uppercase text-sm tracking-wider hover:bg-red-700 transition-all transform hover:-translate-y-1 shadow-[0_4px_14px_0_rgba(191,0,0,0.39)] flex items-center justify-center gap-2"
+                className="w-full bg-[#bf0000] text-white font-bold py-3 px-6 rounded-full uppercase text-sm tracking-wider hover:bg-red-700 transition-all transform hover:-translate-y-1 shadow-[0_4px_14px_0_rgba(191,0,0,0.39)] flex items-center justify-center gap-2 cursor-pointer"
             >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 Enquire Now
             </button>
             <button 
-                className="w-full bg-transparent border-2 border-white text-white font-bold py-3 px-6 rounded-full uppercase text-sm tracking-wider hover:bg-white hover:text-black transition-all transform hover:-translate-y-1 shadow-lg flex items-center justify-center gap-2"
+                className="w-full bg-transparent border-2 border-white text-white font-bold py-3 px-6 rounded-full uppercase text-sm tracking-wider hover:bg-white hover:text-black transition-all transform hover:-translate-y-1 shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 View Details

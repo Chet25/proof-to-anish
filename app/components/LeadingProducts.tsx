@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import SectionHeading from './SectionHeading';
 import ProductCard from './ProductCard';
-import ContactModal from './ContactModal';
+import { useLeadMagnet } from '../providers';
 
 const products = Array(15).fill({
 	title: "IP Rated Outdoor Racks",
@@ -18,13 +18,13 @@ export default function LeadingProducts() {
 	const [scrollLeft, setScrollLeft] = useState(0);
 	const [scrollProgress, setScrollProgress] = useState(0);
 
-	// Modal State
-	const [isModalOpen, setIsModalOpen] = useState(false);
-	const [selectedProduct, setSelectedProduct] = useState('');
+	// Lead Magnet Context
+	const { openPopup } = useLeadMagnet();
 
 	const handleContactClick = (productTitle: string) => {
-		setSelectedProduct(productTitle);
-		setIsModalOpen(true);
+		// You might want to pass the productTitle to the popup in a more advanced version, 
+		// but for now we just open the unified lead magnet popup.
+		openPopup();
 	};
 
 
@@ -140,14 +140,14 @@ export default function LeadingProducts() {
 					{/* Navigation Buttons - Flanking */}
 					<button
 						onClick={() => scroll('left')}
-						className="absolute top-1/2 -left-4 md:-left-12 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-black/80 hover:bg-[#bf0000] rounded-full transition-all text-white z-40 backdrop-blur-sm border border-white/10 shadow-xl active:scale-95"
+						className="absolute top-1/2 -left-4 md:-left-12 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-black/80 hover:bg-[#bf0000] rounded-full transition-all text-white z-40 backdrop-blur-sm border border-white/10 shadow-xl active:scale-95 cursor-pointer"
 						aria-label="Scroll Left"
 					>
 						<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" /></svg>
 					</button>
 					<button
 						onClick={() => scroll('right')}
-						className="absolute top-1/2 -right-4 md:-right-12 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-black/80 hover:bg-[#bf0000] rounded-full transition-all text-white z-40 backdrop-blur-sm border border-white/10 shadow-xl active:scale-95"
+						className="absolute top-1/2 -right-4 md:-right-12 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-black/80 hover:bg-[#bf0000] rounded-full transition-all text-white z-40 backdrop-blur-sm border border-white/10 shadow-xl active:scale-95 cursor-pointer"
 						aria-label="Scroll Right"
 					>
 						<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
@@ -167,12 +167,7 @@ export default function LeadingProducts() {
 
 			</div>
 
-			{/* Contact Modal */}
-			<ContactModal
-				isOpen={isModalOpen}
-				onClose={() => setIsModalOpen(false)}
-				productTitle={selectedProduct}
-			/>
+			{/* Contact Modal Removed - Using Global Lead Magnet Popup */}
 		</section>
 	);
 }
