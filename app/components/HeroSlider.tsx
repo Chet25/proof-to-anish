@@ -78,7 +78,7 @@ export default function HeroSlider() {
 
   return (
     <div
-      className="relative w-full h-[calc(100vh-130px)] bg-gray-100 overflow-hidden group"
+      className="relative w-full h-[400px] lg:h-auto lg:aspect-video bg-gray-100 overflow-hidden group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -103,9 +103,10 @@ export default function HeroSlider() {
       {/* Left Arrow */}
       <button
         onClick={manualPrev}
-        className="hidden group-hover:block absolute top-1/2 left-5 -translate-y-1/2 text-white hover:text-[#bf0000] transition-colors z-10 bg-black/20 hover:bg-white p-2 rounded-full"
+        className="absolute top-1/2 left-4 -translate-y-1/2 text-white hover:text-[#bf0000] transition-all z-20 bg-black/50 hover:bg-white p-3 rounded-full opacity-100"
+        aria-label="Previous slide"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6 md:w-8 md:h-8">
           <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
         </svg>
       </button>
@@ -113,15 +114,16 @@ export default function HeroSlider() {
       {/* Right Arrow */}
       <button
         onClick={manualNext}
-        className="hidden group-hover:block absolute top-1/2 right-5 -translate-y-1/2 text-white hover:text-[#bf0000] transition-colors z-10 bg-black/20 hover:bg-white p-2 rounded-full"
+        className="absolute top-1/2 right-4 -translate-y-1/2 text-white hover:text-[#bf0000] transition-all z-20 bg-black/50 hover:bg-white p-3 rounded-full opacity-100"
+        aria-label="Next slide"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6 md:w-8 md:h-8">
           <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
         </svg>
       </button>
 
       {/* Dots */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3 z-10">
         {originalSlides.map((_, index) => (
           <button
             key={index}

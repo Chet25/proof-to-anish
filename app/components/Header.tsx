@@ -6,6 +6,7 @@ import Link from 'next/link';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,10 +21,15 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Toggle mobile menu
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
   return (
     <header className="w-full font-sans sticky top-0 z-50">
-      {/* Top Bar */}
-      <div className="bg-[#bf0000] text-white text-sm py-2 px-4 md:px-12 flex flex-col md:flex-row justify-center items-center gap-4 transition-all duration-300">
+      {/* Top Bar - Hidden on mobile, visible on md+ */}
+      <div className="hidden lg:flex bg-[#bf0000] text-white text-sm py-2 px-4 md:px-12 flex-col md:flex-row justify-center items-center gap-4 transition-all duration-300">
         <div className="flex flex-col sm:flex-row items-center gap-6">
           <div className="flex items-center gap-2">
             {/* Phone Icon */}
@@ -68,7 +74,7 @@ export default function Header() {
 
       {/* Main Navigation */}
       <div className={`border-b transition-colors duration-300 ${isScrolled ? 'bg-white border-gray-100' : 'bg-[#bf0000] border-transparent'}`}>
-        <div className="container mx-auto px-4 md:px-8 py-4 flex flex-col lg:flex-row justify-between items-center gap-4">
+        <div className="container mx-auto px-4 md:px-8 py-4 flex flex-row justify-between items-center gap-4">
           {/* Logo Section */}
           <div className="flex flex-col items-start">
             <Link href="/">
@@ -82,8 +88,8 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Navigation Links */}
-          <nav className={`flex flex-wrap justify-center gap-6 text-sm font-bold uppercase transition-colors duration-300 ${isScrolled ? 'text-gray-800' : 'text-white'}`}>
+          {/* Desktop Navigation Links */}
+          <nav className={`hidden lg:flex flex-wrap justify-center gap-6 text-sm font-bold uppercase transition-colors duration-300 ${isScrolled ? 'text-gray-800' : 'text-white'}`}>
             <Link href="/" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>Home</Link>
             <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>About Us</Link>
             <div className={`relative group flex items-center cursor-pointer hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>
@@ -95,13 +101,66 @@ export default function Header() {
             <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>Blog</Link>
           </nav>
 
-          {/* Contact Button */}
-          <div>
+          {/* Desktop Contact Button */}
+          <div className="hidden lg:block">
             <button className={`font-bold py-2 px-6 rounded text-sm uppercase transition-colors duration-300 ${isScrolled ? 'bg-[#b01e1e] hover:bg-[#900000] text-white' : 'bg-white text-[#b01e1e] hover:bg-gray-100'}`}>
               Contact Us
             </button>
           </div>
+
+          {/* Mobile Menu Button (Hamburger) */}
+          <button 
+            className={`lg:hidden p-2 focus:outline-none ${isScrolled ? 'text-gray-800' : 'text-white'}`}
+            onClick={toggleMobileMenu}
+            aria-label="Toggle mobile menu"
+          >
+            {isMobileMenuOpen ? (
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+              </svg>
+            )}
+          </button>
         </div>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      <div className={`fixed inset-0 bg-white z-60 transition-transform duration-300 ease-in-out lg:hidden flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="flex justify-between items-center p-4 border-b">
+            <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
+              <Image
+                src="/images/ms-logo.png"
+                alt="MTS Infonet"
+                width={150}
+                height={45}
+                className=""
+              />
+            </Link>
+            <button 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-2 text-gray-800 focus:outline-none"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+        </div>
+        
+        <nav className="flex flex-col items-center justify-center flex-1 gap-8 text-xl font-bold uppercase text-gray-800">
+            <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#bf0000]">Home</Link>
+            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#bf0000]">About Us</Link>
+            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#bf0000]">Products</Link>
+            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#bf0000]">Testimonials</Link>
+            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#bf0000]">FAQ</Link>
+            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#bf0000]">Blog</Link>
+            
+            <button className="mt-4 font-bold py-3 px-8 rounded text-sm uppercase bg-[#b01e1e] hover:bg-[#900000] text-white">
+              Contact Us
+            </button>
+        </nav>
       </div>
     </header>
   );
