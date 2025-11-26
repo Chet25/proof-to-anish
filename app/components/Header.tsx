@@ -1,11 +1,29 @@
-import React from 'react';
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Header() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <header className="w-full font-sans">
+    <header className="w-full font-sans sticky top-0 z-50">
       {/* Top Bar */}
-      <div className="bg-[#bf0000] text-white text-sm py-2 px-4 md:px-12 flex flex-col md:flex-row justify-center items-center gap-4">
+      <div className="bg-[#bf0000] text-white text-sm py-2 px-4 md:px-12 flex flex-col md:flex-row justify-center items-center gap-4 transition-all duration-300">
         <div className="flex flex-col sm:flex-row items-center gap-6">
           <div className="flex items-center gap-2">
             {/* Phone Icon */}
@@ -49,34 +67,37 @@ export default function Header() {
       </div>
 
       {/* Main Navigation */}
-      <div className="bg-white border-b border-gray-100">
+      <div className={`border-b transition-colors duration-300 ${isScrolled ? 'bg-white border-gray-100' : 'bg-[#bf0000] border-transparent'}`}>
         <div className="container mx-auto px-4 md:px-8 py-4 flex flex-col lg:flex-row justify-between items-center gap-4">
           {/* Logo Section */}
           <div className="flex flex-col items-start">
-            <div className="flex items-baseline gap-1">
-              <h1 className="text-4xl font-black text-[#d20000] tracking-tighter">MTS</h1>
-              <span className="text-2xl text-gray-700 uppercase tracking-widest">Infonet</span>
-              <span className="text-xs text-gray-500 align-top -mt-2">TM</span>
-            </div>
-            <p className="text-xs text-gray-500 tracking-wide pl-1">Let's Protect your Business</p>
+            <Link href="/">
+              <Image
+                src="/images/ms-logo.png"
+                alt="MTS Infonet"
+                width={200}
+                height={60}
+                className={`transition-all duration-300 ${isScrolled ? '' : 'brightness-0 invert'}`}
+              />
+            </Link>
           </div>
 
           {/* Navigation Links */}
-          <nav className="flex flex-wrap justify-center gap-6 text-sm font-bold text-gray-800 uppercase">
-            <Link href="/" className="hover:text-[#bf0000]">Home</Link>
-            <Link href="#" className="hover:text-[#bf0000]">About Us</Link>
-            <div className="relative group flex items-center cursor-pointer hover:text-[#bf0000]">
+          <nav className={`flex flex-wrap justify-center gap-6 text-sm font-bold uppercase transition-colors duration-300 ${isScrolled ? 'text-gray-800' : 'text-white'}`}>
+            <Link href="/" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>Home</Link>
+            <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>About Us</Link>
+            <div className={`relative group flex items-center cursor-pointer hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>
               <span>Products</span>
               <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
             </div>
-            <Link href="#" className="hover:text-[#bf0000]">Testimonials</Link>
-            <Link href="#" className="hover:text-[#bf0000]">FAQ</Link>
-            <Link href="#" className="hover:text-[#bf0000]">Blog</Link>
+            <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>Testimonials</Link>
+            <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>FAQ</Link>
+            <Link href="#" className={`hover:text-[#bf0000] ${isScrolled ? '' : 'hover:text-gray-200'}`}>Blog</Link>
           </nav>
 
           {/* Contact Button */}
           <div>
-            <button className="bg-[#b01e1e] hover:bg-[#900000] text-white font-bold py-2 px-6 rounded text-sm uppercase transition-colors">
+            <button className={`font-bold py-2 px-6 rounded text-sm uppercase transition-colors duration-300 ${isScrolled ? 'bg-[#b01e1e] hover:bg-[#900000] text-white' : 'bg-white text-[#b01e1e] hover:bg-gray-100'}`}>
               Contact Us
             </button>
           </div>

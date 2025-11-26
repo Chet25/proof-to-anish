@@ -27,11 +27,14 @@ export default function StatsAndClients() {
             {/* Stats Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
                {stats.map((stat) => (
-                  <div key={stat.id} className="relative border border-white/10 pt-12 pb-10 px-6 text-center group hover:border-yellow-500 transition-all duration-500 bg-black/20 backdrop-blur-sm hover:bg-black/40 hover:shadow-[0_0_30px_rgba(234,179,8,0.15)] hover:-translate-y-2">
-                     {/* Hover Effect Overlay - Positioned to not interfere with icon if possible, or removed if causing clip issues. 
-                         To keep icon sticking out, we can't clip. So we remove overflow-hidden.
-                     */}
+                  <div key={stat.id} className="relative border border-white/10 pt-12 pb-10 px-6 text-center group hover:border-yellow-500 transition-all duration-500 bg-black/20 backdrop-blur-sm hover:bg-black/40 hover:shadow-[0_0_30px_rgba(234,179,8,0.15)] hover:-translate-y-2 rounded-lg">
+                     {/* Hover Effect Overlay */}
                      <div className="absolute inset-0 bg-linear-to-b from-yellow-500/0 to-yellow-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-sm"></div>
+
+                     {/* Shine Effect - Contained within a wrapper to avoid clipping the icon which sits outside */}
+                     <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-sm">
+                        <div className="absolute top-0 left-0 h-full w-1/2 bg-linear-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg] animate-shine z-0" />
+                     </div>
 
                      {/* Icon Box - Centered on top border */}
                      <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-[#bf0000] group-hover:bg-yellow-500 flex items-center justify-center shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 ease-out z-20">

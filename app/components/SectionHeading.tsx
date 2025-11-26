@@ -43,7 +43,7 @@ export default function SectionHeading({
   return (
     <div ref={ref} className={`relative ${className}`}>
       {/* Watermark */}
-      <span 
+      <span
         className={`absolute top-0 -right-2 text-[120px] md:text-[180px] font-black text-transparent select-none pointer-events-none leading-none z-0 opacity-0 ${isVisible ? 'animate-fade-in-up delay-100' : ''}`}
         style={{ WebkitTextStroke: `1px ${textColor === 'white' ? '#333' : '#e5e7eb'}` }}
       >
@@ -52,7 +52,7 @@ export default function SectionHeading({
 
       <div className="relative z-10 pt-8">
         <div className="relative flex items-stretch">
-           {/* Red Vertical Block */}
+          {/* Red Vertical Block */}
           <div className={`w-6 h-auto bg-[#d20000] mr-2 shrink-0 opacity-0 origin-bottom ${isVisible ? 'animate-fade-in-right' : ''}`}></div>
           <div className={`flex flex-col justify-center ${colorClass}`}>
             <h3 className={`text-3xl font-medium mb-0 leading-none capitalize opacity-0 ${isVisible ? 'animate-fade-in-right delay-200' : ''}`}>{subtitle}</h3>

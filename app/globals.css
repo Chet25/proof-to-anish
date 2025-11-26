@@ -30,6 +30,7 @@ body {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -41,6 +42,7 @@ body {
     opacity: 0;
     transform: translateX(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -55,22 +57,38 @@ body {
   animation: fadeInRight 0.8s ease-out forwards;
 }
 
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-500 { animation-delay: 500ms; }
-.delay-700 { animation-delay: 700ms; }
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
 
 /* Compatibility with tailwindcss-animate syntax */
 .animate-in {
-  animation-name: fadeInUp; /* Default to fade up if generic */
+  animation-name: fadeInUp;
+  /* Default to fade up if generic */
   animation-duration: 0.5s;
   animation-timing-function: ease-out;
   animation-fill-mode: forwards;
 }
 
 .fade-in {
-  opacity: 0; /* Start hidden */
+  opacity: 0;
+  /* Start hidden */
 }
 
 .slide-in-from-bottom-4 {
@@ -82,7 +100,28 @@ body {
   animation-fill-mode: forwards;
 }
 
-.duration-700 { animation-duration: 700ms; }
-.duration-1000 { animation-duration: 1000ms; }
+.duration-700 {
+  animation-duration: 700ms;
+}
 
+.duration-1000 {
+  animation-duration: 1000ms;
+}
 
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+
+  60% {
+    left: 200%;
+  }
+
+  100% {
+    left: 200%;
+  }
+}
+
+.animate-shine {
+  animation: shine 5s infinite linear;
+}
